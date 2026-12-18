@@ -1,0 +1,13 @@
+{
+  "name": "سجل الدرجات",
+  "short_name": "السجل",
+  "description": "إدارة المدرسين والصفوف والدرجات اليومية والسجل النهائي دون اتصال",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#edf2ee",
+  "theme_color": "#10233d",
+  "lang": "ar",
+  "dir": "rtl"
+}
