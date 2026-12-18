@@ -41,6 +41,37 @@ nav button{background:transparent;color:white;font-size:11px;padding:7px 5px;dis
 @media print{.final-table{min-width:0;width:100%;font-size:9px}.final-table th,.final-table td{height:7mm;padding:2px 1px}.final-table input{display:none!important}.final-table .no-print{display:none!important}}
 @media print{.grade-table input{display:none!important}.printval{display:inline!important}.grade-table tr{break-inside:avoid;page-break-inside:avoid}.sheet{padding:5mm}.schoolbox{padding:7px}.examtitle{margin:6px 0}.grade-table th,.grade-table td{height:8mm}}
 
+
+/* V8: fill the printable page vertically with up to 35 student rows */
+@media print {
+  @page { size: A4 landscape; margin: 3mm; }
+  html, body { margin:0!important; padding:0!important; background:#fff!important; }
+  .sheet-wrap { padding:0!important; margin:0!important; overflow:visible!important; }
+  .sheet { width:100%!important; min-width:0!important; padding:1.5mm!important; margin:0!important; border:0!important; box-shadow:none!important; }
+  .sheet-head { gap:3px!important; margin:0 0 2mm!important; }
+  .schoolbox { padding:3px 2px!important; font-size:10px!important; line-height:1.25!important; border-radius:5px!important; }
+  .info td { padding:2px 3px!important; font-size:9px!important; line-height:1.15!important; }
+  .examtitle { margin:1mm 0!important; font-size:11px!important; line-height:1.2!important; }
+  .grade-table, .final-table { font-size:8px!important; width:100%!important; }
+  .grade-table th, .grade-table td,
+  .final-table th, .final-table td {
+    height:4.45mm!important; min-height:4.45mm!important; max-height:4.45mm!important;
+    padding:0.35mm 0.4mm!important; line-height:1.12!important;
+    overflow:hidden!important; white-space:normal!important;
+  }
+  .grade-table th small { font-size:6px!important; }
+  .grade-table .seq, .final-table .seq { width:6mm!important; }
+  .grade-table .student { font-size:8px!important; }
+  .final-table .student { font-size:7.5px!important; }
+  .written-grade { font-size:6px!important; line-height:1!important; }
+  .stats { margin-top:1mm!important; }
+  .stats th, .stats td { padding:1px 2px!important; font-size:8px!important; line-height:1.1!important; }
+  .sign { margin:1mm 0 0!important; font-size:8px!important; }
+  .grade-table tr, .final-table tr { break-inside:avoid!important; page-break-inside:avoid!important; }
+  tbody { break-inside:auto!important; page-break-inside:auto!important; }
+  thead { display:table-header-group!important; }
+  tfoot { display:table-footer-group!important; }
+}
 </style></head>
 <body>
 <header><h1>سجل الدرجات</h1><p>إدارة السجلات المدرسية وحفظ كشوف الدرجات</p></header>
