@@ -220,6 +220,68 @@ hr{border:0;border-top:1px solid var(--panel-border);margin:14px 0}
 .student-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border-bottom:1px solid var(--panel-border)}
 .student-row span{flex:1}.student-row button{padding:6px 9px;font-size:12px}
 .sheet-tools{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}
+
+.final-table .result.fail-grade,#printRoot .final-table .result.fail-grade{text-decoration:none!important;color:#c40000!important;font-weight:900!important;background:#fff0f0}
+.daily-words.fail-words,#printRoot .daily-words.fail-words{color:#c40000!important;font-weight:900!important;text-decoration:none!important}
+
+
+/* ===== شهادة النتائج ونظام القرار ===== */
+.results-list-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border-radius:13px;background:var(--item-bg);border:1px solid var(--item-border);margin-bottom:8px;cursor:pointer;transition:transform .12s,border-color .15s}
+.results-list-item:hover{border-color:var(--accent);transform:translateY(-1px)}
+.results-list-item strong{display:block;font-size:14.5px;color:var(--heading)}
+.results-list-item small{color:var(--muted);font-size:12px}
+.decision-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:11px 13px;border-radius:14px;background:var(--item-bg);border:1px solid var(--item-border);margin:10px 0}
+.decision-check{display:inline-flex!important;align-items:center;gap:7px;margin:0!important;cursor:pointer;font-size:13.5px;font-weight:800;color:var(--heading)}
+.decision-check input[type="checkbox"]{width:19px!important;height:19px!important;min-height:19px!important;margin:0;padding:0;accent-color:var(--accent);cursor:pointer}
+.decision-panel{padding:12px;border-radius:13px;background:var(--panel-bg);border:1.5px solid var(--accent);margin:8px 0 12px}
+.decision-chip{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;background:#e0f2fe;color:#075985}
+.cert-wrap{overflow:auto;background:var(--wrap-bg);padding:10px;border-radius:14px}
+.certificate{background:#fff;color:#111;border:4px double #0f223d;border-radius:14px;padding:20px 18px;min-width:700px;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.1);font-family:Tahoma,Arial,sans-serif}
+.certificate::before{content:"";position:absolute;inset:7px;border:1px solid #d4af37;border-radius:9px;pointer-events:none}
+.cert-head{text-align:center;border-bottom:2px solid #d4af37;padding-bottom:10px;margin-bottom:12px}
+.cert-head .cert-dir{font-size:12.5px;font-weight:700;color:#334155}
+.cert-head .cert-school{font-size:16px;font-weight:900;color:#0f223d;margin:3px 0}
+.cert-head .cert-title{display:inline-block;margin-top:6px;padding:5px 22px;border-radius:99px;background:#0f223d;color:#f1d98a;font-size:15px;font-weight:900;letter-spacing:.3px}
+.cert-info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;font-size:13px}
+.cert-info div{padding:7px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc}
+.cert-info b{color:#0f223d}
+.cert-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px;margin-bottom:12px}
+.cert-table th,.cert-table td{border:1px solid #334155;padding:6px 3px;text-align:center}
+.cert-table th{background:#0f223d;color:#fff;font-weight:800;font-size:11px}
+.cert-table td.subj{text-align:right;font-weight:800;padding-right:6px;width:16%}
+.cert-table td.derived{background:#f1f5f9;font-weight:800}
+.cert-table td.fail-only{color:#c40000;font-weight:900}
+.cert-table td.grace-pass{color:#047857;font-weight:900;background:#ecfdf5}
+.cert-grace-tag{display:inline-block;font-size:9.5px;background:#fef3c7;color:#92400e;border:1px solid #f59e0b;border-radius:4px;padding:0 3px;margin-right:3px;font-weight:800}
+.cert-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.cert-summary div{border:1px solid #cbd5e1;border-radius:9px;padding:8px;text-align:center;background:#f8fafc}
+.cert-summary strong{display:block;font-size:15px;color:#0f223d}
+.cert-summary small{font-size:11px;color:#475569}
+.cert-foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;padding:0 12px;font-size:12.5px;font-weight:800;color:#0f223d}
+.cert-seal{width:76px;height:76px;border-radius:50%;border:2px dashed #d4af37;display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;color:#92400e;font-weight:900;background:#fffbeb}
+button:disabled{opacity:.48;cursor:not-allowed;transform:none!important}
+@media print{
+  #printRoot .cert-print-sheet{width:200mm!important;min-height:auto!important;padding:6mm!important;background:#fff!important;color:#111!important;box-shadow:none!important}
+  #printRoot .certificate{min-width:0!important;width:100%!important;box-shadow:none!important;border-width:3px!important;padding:12px!important}
+  #printRoot .cert-table th{background:#0f223d!important;color:#fff!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #printRoot .cert-table td.grace-pass{background:#ecfdf5!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #printRoot .cert-head .cert-title{background:#0f223d!important;color:#f1d98a!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  #printRoot .cert-seal{background:#fffbeb!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+.clickable-student{cursor:pointer;transition:background .15s}
+.clickable-student:hover{background:rgba(143,211,244,.22)!important}
+.home-teacher-card{display:flex;flex-direction:column;gap:8px}
+.home-class-row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:7px 9px;border-radius:11px;background:var(--panel-bg);border:1px solid var(--panel-border)}
+.home-class-row strong{font-size:13px;margin:0}
+.home-class-btns{display:flex;gap:5px;flex-wrap:wrap}
+.home-class-btns button{padding:5px 9px;font-size:11.5px;border-radius:9px;box-shadow:none}
+.modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:100;backdrop-filter:blur(4px)}
+.modal-box{background:var(--panel-bg);color:var(--ink);border:1px solid var(--panel-border);border-radius:18px;padding:18px;width:100%;max-width:420px;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.modal-box h3{margin:0 0 8px}
+.roster-class-card{border:1px solid var(--item-border);border-radius:15px;padding:13px;background:var(--item-bg);margin-bottom:12px}
+@media print{.clickable-student{cursor:default}.modal-backdrop{display:none!important}}
+.tools-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding:10px 14px;border-radius:13px;background:var(--item-bg);border:1px solid var(--item-border)}
+.tools-banner strong{color:var(--heading);font-size:14px}
 .fail-grade{color:#c40000!important;text-decoration:underline!important;text-decoration-color:#c40000!important;text-decoration-thickness:2px!important;font-weight:900!important}
 .final-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px}
 .final-table th,.final-table td{border:1px solid #252b31;padding:3px 2px;text-align:center;height:32px;overflow-wrap:anywhere}
@@ -328,7 +390,16 @@ hr{border:0;border-top:1px solid var(--panel-border);margin:14px 0}
 </header>
 <main>
 <section id="home" class="view">
- <div class="panel"><h2>مرحباً بك في سجل الدرجات</h2><p>أنشئ ملفات المدرسين والصفوف وكشوف الدرجات، وستُحفظ بياناتك تلقائياً على هذا الجهاز.</p><div class="actions"><button onclick="show('teachers')">إدارة المدرسين</button><button class="gold" onclick="show('daily')">الدرجات اليومية</button><button class="green" onclick="show('finalRecords')">📘 السجل النهائي</button><button class="light" onclick="show('settings')">🎨 تغيير الشكل</button></div></div>
+ <div class="panel">
+  <h2>المدرسون وصفوفهم</h2>
+  <p class="muted">كل مدرس له صفوفه الخاصة، ونظامه اليومي، وسجله النهائي المستقل تماماً عن بقية المدرسين.</p>
+  <div class="actions">
+   <button onclick="show('teachers')">＋ إضافة / إدارة المدرسين</button>
+   <button class="gold" onclick="show('schoolRoster')">📋 أسماء الطلاب الكلي للمدرسة</button>
+   <button class="green" onclick="show('results')">🏆 النتائج</button>
+  </div>
+ </div>
+ <div id="homeTeacherList" class="grid" style="margin-bottom:15px"></div>
  <div class="grid"><div class="item"><strong id="countTeachers">0</strong><small>المدرسون</small></div><div class="item"><strong id="countClasses">0</strong><small>الصفوف</small></div><div class="item"><strong id="countStudents">0</strong><small>الطلاب</small></div><div class="item"><strong id="countSheets">0</strong><small>الكشوف</small></div></div>
 </section>
 <section id="teachers" class="view hidden"><div class="panel"><h2>المدرسون</h2><div class="fieldrow"><div><label>اسم المدرس</label><input id="teacherName" placeholder="اسم المدرس"></div><div><label>التخصص</label><input id="teacherSubject" placeholder="المادة أو التخصص"></div></div><div class="fieldrow"><div><label>اسم المدرسة (اختياري)</label><input id="teacherSchool" placeholder="اسم المدرسة"></div><div><label>اسم المدير (اختياري)</label><input id="teacherManager" placeholder="اسم المدير"></div></div><label>الصورة (اختيارية)</label><input id="teacherPhoto" type="file" accept="image/*"><div class="actions"><button onclick="addTeacher()">إضافة مدرس</button></div></div><div id="teacherList" class="grid"></div></section>
@@ -340,9 +411,159 @@ hr{border:0;border-top:1px solid var(--panel-border);margin:14px 0}
 <div><label>عدد الطلاب في كل صفحة</label><select id="dailyPageSize" onchange="setPageSize(this.value)"><option value="15">15 طالباً</option><option value="20">20 طالباً</option><option value="25">25 طالباً</option><option value="30">30 طالباً</option><option value="35">35 طالباً</option></select></div>
 <div><label>لون الكشف (للطباعة)</label><select id="dailyPrintTheme" onchange="setPrintTheme(this.value)"><option value="base">اللون الأساسي</option><option value="green">أخضر هادئ</option><option value="blue">أزرق فاتح</option><option value="gray">رمادي</option><option value="bw">أبيض وأسود</option><option value="mint">أخضر فاتح</option><option value="rose">وردي فاتح</option><option value="beige">بيج</option><option value="lavender">بنفسجي فاتح</option><option value="silver">أزرق وفضي</option><option value="red">أحمر هادئ</option></select></div>
 </div>
-<label>طريقة احتساب الدرجة</label><div class="fieldrow"><select id="dailyGradeMode" onchange="setDailyGradeMode(this.value)"><option value="manual">إدخال الدرجة يدوياً</option><option value="auto">تلقائياً من مجموع الأعمدة</option></select><span class="muted">يمكن التبديل بين الإدخال اليدوي والجمع التلقائي في أي وقت.</span></div><label>إضافة عمود درجات</label><div class="fieldrow"><input id="colName" placeholder="اسم العمود"><input id="colMax" type="number" min="1" placeholder="الدرجة العظمى"></div><div class="actions"><button onclick="addColumn()">إضافة العمود</button><button class="light" onclick="show('classroom')">العودة للصف</button><button class="gold" onclick="window.print()">طباعة / حفظ PDF</button><button class="light" data-digit-toggle onclick="toggleDigits()" title="تبديل الأرقام بين العربية والإنجليزية">الأرقام: تبديل</button><button class="green" onclick="exportData()">نسخة احتياطية</button><button class="light" onclick="savePaperImage()">حفظ الكشف كصورة</button><button class="light" onclick="sortStudents()">ترتيب أبجدي</button></div><div class="sheet-tools"><span class="muted">يمكن تعديل بيانات الكشف وإضافة الأعمدة وحفظه أو طباعته.</span></div></div>
+<label>طريقة احتساب الدرجة</label><div class="fieldrow"><select id="dailyGradeMode" onchange="setDailyGradeMode(this.value)"><option value="manual">إدخال الدرجة يدوياً</option><option value="auto">تلقائياً من مجموع الأعمدة</option></select><span class="muted">يمكن التبديل بين الإدخال اليدوي والجمع التلقائي في أي وقت.</span></div><label>إضافة عمود درجات</label><div class="fieldrow"><input id="colName" placeholder="اسم العمود"><input id="colMax" type="number" min="1" placeholder="الدرجة العظمى"></div><div class="actions"><button onclick="addColumn()">إضافة العمود</button><button class="light" onclick="show('classroom')">العودة للصف</button><button class="gold" onclick="window.print()">طباعة / حفظ PDF</button><button class="light" data-digit-toggle onclick="toggleDigits()" title="تبديل الأرقام بين العربية والإنجليزية">الأرقام: تبديل</button><button class="green" onclick="exportData()">نسخة احتياطية</button><button class="light" onclick="savePaperImage()">حفظ الكشف كصورة</button><button class="light" onclick="sortStudents()">ترتيب أبجدي</button><button class="gold" onclick="show('tools')">🛠 الأدوات</button></div><div class="sheet-tools"><span class="muted">يمكن تعديل بيانات الكشف وإضافة الأعمدة وحفظه أو طباعته.</span></div></div>
  <div class="panel"><div class="sheet-wrap"><div class="sheet" id="paper"></div></div></div></section>
 <section id="finalRecords" class="view hidden"><div class="panel no-print"><h2>📘 السجل النهائي</h2><p class="muted">اختر المدرس ثم الصف لفتح كشف الدرجات النهائي.</p><div id="finalContent"></div></div><div class="panel"><div class="sheet-wrap"><div class="sheet" id="finalPaper"></div></div></div></section>
+<section id="results" class="view hidden">
+ <div id="resultsListView" class="panel">
+  <h2>🏆 نتائج الطلاب</h2>
+  <p class="muted">اضغط على اسم أي طالب أو ابحث عنه لعرض شهادته النهائية بجميع المواد وإمكانية تطبيق القرار وطباعة الشهادة.</p>
+  <div class="actions" style="margin:8px 0 10px">
+   <button class="gold" onclick="openPrintResultsModal()">🖨 طباعة النتائج</button>
+   <button class="light" onclick="promptMaxIkmal()" id="ikmalBtn">⚙ عدد مواد الإكمال: 2</button>
+  </div>
+  <input id="resultsSearch" placeholder="🔍 ابحث عن اسم الطالب أو الصف..." oninput="renderResultsList()">
+  <div id="resultsListHost" style="margin-top:12px"></div>
+ </div>
+ <div id="printResultsModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closePrintResultsModal()">
+  <div class="modal-box">
+   <h3>🖨 خيارات طباعة النتائج</h3>
+   <p class="muted">اختر ما تريد طباعته بصيغة شهادات جاهزة (كل طالب في صفحة مستقلة):</p>
+   <label>نطاق الطباعة</label>
+   <select id="printScopeSelect" onchange="updatePrintScopeUI()">
+    <option value="all">جميع طلاب المدرسة</option>
+    <option value="class">صف محدد</option>
+    <option value="student">طالب واحد</option>
+   </select>
+   <div id="printClassWrap" class="hidden">
+    <label>اختر الصف</label>
+    <select id="printClassSelect"></select>
+   </div>
+   <div id="printStudentWrap" class="hidden">
+    <label>اختر الطالب</label>
+    <select id="printStudentSelect"></select>
+   </div>
+   <div class="actions">
+    <button class="gold" onclick="executeBatchPrintResults()">🖨 بدء الطباعة / حفظ PDF</button>
+    <button class="light" onclick="closePrintResultsModal()">إلغاء</button>
+   </div>
+  </div>
+ </div>
+ <div id="resultsCertView" class="hidden">
+  <div class="panel no-print">
+   <div class="actions" style="margin-top:0">
+    <button class="light" onclick="closeStudentCertificate()">رجوع لقائمة النتائج</button>
+    <button class="gold" onclick="printStudentCertificate()">🖨 طباعة الشهادة / PDF</button>
+    <button class="light" data-digit-toggle onclick="toggleDigits()">الأرقام: تبديل</button>
+   </div>
+   <div class="decision-bar">
+    <label class="decision-check">
+     <input type="checkbox" id="decisionEnableChk" onchange="toggleDecisionEnabled(this.checked)">
+     <span>تفعيل زر القرار</span>
+    </label>
+    <button id="decisionBtn" class="green" disabled onclick="toggleDecisionPanel()">⚖ القرار</button>
+    <span id="decisionStatusBadge" class="decision-chip hidden"></span>
+   </div>
+   <div id="decisionPanel" class="decision-panel hidden">
+    <h3 style="margin-top:0">توزيع درجات القرار على المواد الراسبة فقط</h3>
+    <p class="muted" style="margin:4px 0 8px">تُوزّع الدرجات تلقائياً على المواد الأقل رسوباً أولاً لتنجح أكبر عدد ممكن من المواد.</p>
+    <div class="actions">
+     <button class="gold" onclick="applyDecisionPoints(5)">5 درجات</button>
+     <button class="gold" onclick="applyDecisionPoints(10)">10 درجات</button>
+     <button class="danger" onclick="applyDecisionPoints(0)">إلغاء القرار</button>
+    </div>
+    <div class="fieldrow" style="margin-top:10px;align-items:end">
+     <div><label>إدخال يدوي (عدد الدرجات)</label><input id="decisionCustomInput" type="number" min="1" max="100" placeholder="مثلاً: 7"></div>
+     <button class="green" onclick="applyCustomDecision()">تطبيق الإدخال اليدوي</button>
+    </div>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="cert-wrap" id="studentCertHost"></div>
+  </div>
+ </div>
+</section>
+<section id="schoolRoster" class="view hidden">
+ <div class="panel">
+  <h2>📋 أسماء الطلاب الكلي للمدرسة</h2>
+  <p class="muted">أضف صفوف المدرسة وأسماء طلابها هنا لنسخها أو إرسالها مباشرة لأي مدرس أو كشف جديد دون إعادة الكتابة.</p>
+  <div class="fieldrow">
+   <input id="newSchoolClassName" placeholder="اسم الصف / الشعبة (مثلاً: الأول المتوسط / أ)">
+   <button class="gold" onclick="addSchoolClass()">＋ إضافة صف للمدرسة</button>
+  </div>
+ </div>
+ <div id="schoolRosterList"></div>
+</section>
+<div id="sendFinalModal" class="modal-backdrop hidden no-print" onclick="if(event.target===this)closeSendFinalModal()">
+ <div class="modal-box">
+  <h3>📤 إرسال الدرجة إلى السجل النهائي</h3>
+  <p class="muted">سيتم نقل الدرجة الحالية لكل طالب إلى العمود المختار حسب تطابق الأسماء.</p>
+  <label>اختر العمود في السجل النهائي</label>
+  <select id="sendTargetCol">
+   <option value="m1">الفصل الأول — الشهر الأول (ش1)</option>
+   <option value="m2">الفصل الأول — الشهر الثاني (ش2)</option>
+   <option value="mid">نصف السنة</option>
+   <option value="m3">الفصل الثاني — الشهر الأول (ش1)</option>
+   <option value="m4">الفصل الثاني — الشهر الثاني (ش2)</option>
+   <option value="exam">درجة الامتحان النهائي</option>
+  </select>
+  <div class="actions">
+   <button class="green" onclick="confirmSendToFinal()">إرسال الدرجات الآن</button>
+   <button class="light" onclick="closeSendFinalModal()">إلغاء</button>
+  </div>
+ </div>
+</div>
+<section id="tools" class="view hidden">
+  <div class="panel">
+    <h2>🛠 أدوات الكشف والتحكم</h2>
+    <div id="toolsContextBanner" class="tools-banner">
+      <div><strong id="toolsContextTitle">لم يتم اختيار كشف نشط بعد</strong><div class="muted" id="toolsContextSub">يمكنك استخدام الأدوات العامة الآن أو فتح صف من الدرجات اليومية أو السجل النهائي.</div></div>
+      <button class="light" onclick="returnFromTools()">العودة للكشف</button>
+    </div>
+    <div class="actions">
+      <button class="gold" onclick="toolsPrint()">🖨 طباعة / حفظ PDF</button>
+      <button class="light" data-digit-toggle onclick="toggleDigits()" title="تبديل الأرقام بين العربية والإنجليزية">الأرقام: تبديل</button>
+      <button class="light" onclick="toolsSaveImage()">🖼 حفظ الكشف كصورة</button>
+      <button class="green" onclick="exportData()">💾 نسخة احتياطية</button>
+      <button class="light" onclick="addPaperStudent()">＋ إضافة طالب</button>
+      <button class="light" onclick="sortStudents()">ترتيب أبجدي</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>بيانات المدرس والمدرسة والمادة</h3>
+    <div class="fieldrow">
+      <div><label>اسم المدرس</label><input id="toolTeacherName" placeholder="اسم المدرس" oninput="updateFromTools()"></div>
+      <div><label>المادة / التخصص</label><input id="toolSubject" placeholder="المادة" oninput="updateFromTools()"></div>
+    </div>
+    <div class="fieldrow">
+      <div><label>اسم المدرسة</label><input id="toolSchoolName" placeholder="اسم المدرسة" oninput="updateFromTools()"></div>
+      <div><label>اسم المدير</label><input id="toolManagerName" placeholder="اسم المدير" oninput="updateFromTools()"></div>
+    </div>
+    <div class="fieldrow">
+      <div><label>المديرية</label><input id="toolDirectorate" placeholder="المديرية العامة للتربية" oninput="updateFromTools()"></div>
+      <div><label>القسم التربوي</label><input id="toolDepartment" placeholder="القسم التربوي" oninput="updateFromTools()"></div>
+    </div>
+    <div class="fieldrow">
+      <div><label>عنوان الكشف / نوع الامتحان</label><input id="toolExamType" placeholder="الدرجات اليومية" oninput="updateFromTools()"></div>
+      <div><label>تاريخ الكشف</label><input id="toolSheetDate" type="date" oninput="updateFromTools()"></div>
+    </div>
+    <div class="fieldrow">
+      <div><label>عدد الطلاب في كل صفحة</label><select id="toolPageSize" onchange="setPageSize(this.value)"><option value="15">15 طالباً</option><option value="20">20 طالباً</option><option value="25">25 طالباً</option><option value="30">30 طالباً</option><option value="35">35 طالباً</option></select></div>
+      <div><label>لون الكشف (للطباعة)</label><select id="toolPrintTheme" onchange="setPrintTheme(this.value)"><option value="base">اللون الأساسي</option><option value="green">أخضر هادئ</option><option value="blue">أزرق فاتح</option><option value="gray">رمادي</option><option value="bw">أبيض وأسود</option><option value="mint">أخضر فاتح</option><option value="rose">وردي فاتح</option><option value="beige">بيج</option><option value="lavender">بنفسجي فاتح</option><option value="silver">أزرق وفضي</option><option value="red">أحمر هادئ</option></select></div>
+    </div>
+    <p class="muted" id="toolsStudentCountNote">عدد طلاب الصف الحالي: 0</p>
+  </div>
+
+  <div class="panel" id="toolsDailyPanel">
+    <h3>إعدادات الدرجات اليومية</h3>
+    <div class="fieldrow">
+      <div><label>طريقة احتساب الدرجة</label><select id="toolDailyGradeMode" onchange="setDailyGradeMode(this.value)"><option value="manual">إدخال الدرجة يدوياً</option><option value="auto">تلقائياً من مجموع الأعمدة</option></select></div>
+      <div><label>إضافة عمود درجات</label><div style="display:flex;gap:6px"><input id="toolColName" placeholder="اسم العمود"><input id="toolColMax" type="number" min="1" placeholder="العظمى" style="max-width:95px"></div></div>
+    </div>
+    <div class="actions"><button onclick="toolsAddColumn()">إضافة العمود</button></div>
+  </div>
+</section>
 <section id="settings" class="view hidden">
   <div class="panel">
     <h2>🎨 أشكال وتصاميم التطبيق</h2>
@@ -358,7 +579,7 @@ hr{border:0;border-top:1px solid var(--panel-border);margin:14px 0}
   </div>
 </section>
 </main>
-<nav><button class="active" data-view="home" onclick="show('home')"><span>⌂</span>الرئيسية</button><button data-view="daily" onclick="show('daily')"><span>▤</span>الدرجات اليومية</button><button data-view="finalRecords" onclick="show('finalRecords')"><span>📘</span>السجل النهائي</button><button data-view="teachers" onclick="show('teachers')"><span>♙</span>المدرسون</button><button data-view="settings" onclick="show('settings')"><span>⚙</span>الإعدادات</button></nav>
+<nav><button class="active" data-view="home" onclick="show('home')"><span>⌂</span>الرئيسية</button><button data-view="schoolRoster" onclick="show('schoolRoster')"><span>📋</span>الطلاب</button><button data-view="results" onclick="show('results')"><span>🏆</span>النتائج</button><button data-view="teachers" onclick="show('teachers')"><span>♙</span>المدرسون</button><button data-view="settings" onclick="show('settings')"><span>⚙</span>الإعدادات</button></nav>
 <script>
 const $=id=>document.getElementById(id);
 const APP_THEMES=[
@@ -371,9 +592,9 @@ const APP_THEMES=[
   {id:'lavender',name:'البنفسجي العصري',desc:'بنفسجي × وردي ناعم',colors:['#5b21b6','#a855f7','#f5f3ff'],meta:'#5b21b6'},
   {id:'charcoal',name:'الرمادي الاحترافي',desc:'فحمي أنيق × فضي',colors:['#18181b','#52525b','#f1f5f9'],meta:'#18181b'}
 ];
-let db=JSON.parse(localStorage.getItem('sijilGradesDB')||'{"teachers":[]}'),teacherId=null,classId=null,sheetId=null,finalStep='teachers',toastTimer=null;
+let db=JSON.parse(localStorage.getItem('sijilGradesDB')||'{"teachers":[]}'),teacherId=null,classId=null,sheetId=null,finalStep='teachers',lastEditorView='editor',toastTimer=null,activeCertStudent=null,activeCertClass=null,isPrintingCert=false,batchPrintCerts=null;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-function ensureSettings(){if(!db.settings)db.settings={pageSize:25,printTheme:'base',digitMode:'en',appTheme:'classic'};if(!db.settings.appTheme)db.settings.appTheme='classic'}
+function ensureSettings(){if(!db.settings)db.settings={pageSize:25,printTheme:'base',digitMode:'en',appTheme:'classic'};if(!db.settings.appTheme)db.settings.appTheme='classic';if(!Array.isArray(db.schoolClasses))db.schoolClasses=[];if(!db.decisions||typeof db.decisions!=='object')db.decisions={};if(!Number.isFinite(Number(db.settings.maxIkmal))||Number(db.settings.maxIkmal)<1)db.settings.maxIkmal=2}
 ensureSettings();
 function save(){localStorage.setItem('sijilGradesDB',JSON.stringify(db));updateCounts()}
 function getAppTheme(){ensureSettings();const id=db.settings.appTheme;return APP_THEMES.some(t=>t.id===id)?id:'classic'}
@@ -405,8 +626,8 @@ function getPageSize(){ensureSettings();let n=Number(db.settings.pageSize||25);r
 function getPrintTheme(){ensureSettings();let t=db.settings.printTheme||'base';return ['base','green','blue','gray','bw','mint','rose','beige','lavender','silver','red'].includes(t)?t:'base'}
 function syncPrintOptions(){
  const size=getPageSize(),theme=getPrintTheme();
- ['dailyPageSize','finalPageSize'].forEach(id=>{let el=$(id);if(el)el.value=String(size)});
- ['dailyPrintTheme','finalPrintTheme'].forEach(id=>{let el=$(id);if(el)el.value=theme});
+ ['dailyPageSize','finalPageSize','toolPageSize'].forEach(id=>{let el=$(id);if(el)el.value=String(size)});
+ ['dailyPrintTheme','finalPrintTheme','toolPrintTheme'].forEach(id=>{let el=$(id);if(el)el.value=theme});
 }
 function setPageSize(value){
  ensureSettings();
@@ -435,6 +656,12 @@ function show(id){
  if(id==='classes')renderClasses();
  if(id==='classroom')renderRoom();
  if(id==='finalRecords')renderFinalRecords();
+ if(id==='editor')lastEditorView='editor';
+ if(id==='finalRecords'&&finalStep==='editor')lastEditorView='finalRecords';
+ if(id==='home')renderHomeTeachers();
+ if(id==='results'){if(activeCertStudent&&activeCertClass)renderStudentCertificate(activeCertStudent,activeCertClass);else renderResultsList();}
+ if(id==='schoolRoster')renderSchoolRoster();
+ if(id==='tools')syncToolsPage();
  if(id==='settings')renderThemeGallery();
  updateCounts();
 }
@@ -443,6 +670,7 @@ function updateCounts(){
  $('countClasses').textContent=db.teachers.reduce((n,t)=>n+t.classes.length,0);
  $('countStudents').textContent=db.teachers.reduce((n,t)=>n+t.classes.reduce((a,c)=>a+c.students.length,0),0);
  $('countSheets').textContent=db.teachers.reduce((n,t)=>n+t.classes.reduce((a,c)=>a+c.sheets.length,0),0);
+ if(typeof renderHomeTeachers==='function'&&$('home')&&!$('home').classList.contains('hidden'))renderHomeTeachers();
 }
 async function addTeacher(){
  let name=$('teacherName').value.trim(),subject=$('teacherSubject').value.trim();
@@ -511,6 +739,7 @@ function setMark(student,colId,index,value){
 }
 function setMarkLive(student,colId,index,input){
  let s=sheet(),col=s?.columns.find(x=>x.id===colId);if(!s||!col)return;
+ normalizeInputDigits(input);
  let value=input.value,key=student+'_'+colId,n=parseGradeValue(value);
  if(value.trim()===''){delete s.marks[key];delete s.marks[student+'_'+index];input.setCustomValidity('')}
  else{
@@ -535,7 +764,7 @@ function updateDailyComputed(){
    let gradeInput=$('daily-grade-input-'+i);
    if(gradeInput)gradeInput.classList.toggle('fail-grade',isFailed);
   }
-  if(w){w.textContent=hasGrade?arabicNumberWords(sum):'';w.classList.remove('fail-grade')}
+  if(w){w.textContent=hasGrade?arabicNumberWords(sum):'';w.classList.remove('fail-grade');w.classList.toggle('fail-words',isFailed)}
   let input=$('daily-grade-input-'+i);
   if(input&&mode==='auto')input.value=hasGrade?convertDigits(sum):'';
   let row=el?.closest('tr');
@@ -556,6 +785,17 @@ function updateDailyComputed(){
  });
 }
 function getDigitMode(){ensureSettings();return db.settings.digitMode||'en'}
+
+function normalizeInputDigits(input){
+ if(!input)return;
+ const mode=getDigitMode();
+ const converted=convertDigits(input.value,mode);
+ if(converted!==input.value){
+  const start=input.selectionStart,end=input.selectionEnd;
+  input.value=converted;
+  try{if(start!==null&&end!==null)input.setSelectionRange(start,end)}catch(_){}
+ }
+}
 function convertDigits(value,mode=getDigitMode()){
  const ar='٠١٢٣٤٥٦٧٨٩',en='0123456789';
  return String(value??'').replace(/[0-9٠-٩]/g,ch=>mode==='ar'?(ch>='٠'&&ch<='٩'?ch:ar[Number(ch)]):(ch>='0'&&ch<='9'?ch:en['٠١٢٣٤٥٦٧٨٩'.indexOf(ch)]));
@@ -568,8 +808,10 @@ function applySheetDigits(root){
 }
 function toggleDigits(){
  ensureSettings();db.settings.digitMode=getDigitMode()==='ar'?'en':'ar';save();
- if(finalStep==='editor'&&!$('finalRecords')?.classList.contains('hidden'))renderFinalEditor();
- else if($('paper')?.querySelector('.sheet-page'))renderPaper();
+ if(finalStep==='editor'&&(!($('finalRecords')?.classList.contains('hidden'))||lastEditorView==='finalRecords')&&teacher()&&room())renderFinalEditor();
+ if($('paper')?.querySelector('.sheet-page')&&sheet())renderPaper();
+ if(!$('tools')?.classList.contains('hidden'))syncToolsPage();
+ if(!$('results')?.classList.contains('hidden')){if(activeCertStudent&&activeCertClass)renderStudentCertificate(activeCertStudent,activeCertClass);else renderResultsList();}
  updateDigitButtonLabels();
 }
 function updateDigitButtonLabels(){document.querySelectorAll('[data-digit-toggle]').forEach(btn=>btn.textContent='الأرقام: '+(getDigitMode()==='ar'?'عربية ١٢٣':'إنجليزية 123')+' — تبديل')}
@@ -594,18 +836,19 @@ function renderPaper(){
    let i=page*pageSize+local;
    let vals=cols.map((col,j)=>{let mk=markKey(name,col.id,j),v=s.marks[mk]??'';return `<td><input data-mark-input class="no-print" type="text" inputmode="decimal" value="${esc(convertDigits(v))}" oninput="setMarkLive('${js(name)}','${col.id}',${j},this)"><span class="printval">${convertDigits(v)}</span></td>`}).join('');
    let {sum,hasGrade}=dailyData[i],shown=hasGrade?convertDigits(sum):'',manualValue=s.marks[name+'___manual']??'',isFailed=hasGrade&&sum<50,failClass=isFailed?' fail-grade':'';
-   return `<tr><td class="seq">${convertDigits(i+1)}</td><td class="student">${esc(name)}</td>${vals}<td class="daily-total${failClass}" id="daily-total-${i}"><input id="daily-grade-input-${i}" class="no-print daily-manual-grade${failClass}" type="text" inputmode="decimal" value="${manualMode?esc(convertDigits(manualValue)):shown}" ${manualMode?'':'readonly'} oninput="setManualDailyLive('${js(name)}',this)"><span class="printval${failClass}">${shown}</span></td><td class="daily-words" id="daily-words-${i}">${hasGrade?arabicNumberWords(sum):''}</td></tr>`;
+   return `<tr><td class="seq">${convertDigits(i+1)}</td><td class="student clickable-student" title="اضغط لتعديل الاسم" onclick="renameStudentFromSheet(${i})">${esc(name)}</td>${vals}<td class="daily-total${failClass}" id="daily-total-${i}"><input id="daily-grade-input-${i}" class="no-print daily-manual-grade${failClass}" type="text" inputmode="decimal" value="${manualMode?esc(convertDigits(manualValue)):shown}" ${manualMode?'':'readonly'} oninput="setManualDailyLive('${js(name)}',this)"><span class="printval${failClass}">${shown}</span></td><td class="daily-words${isFailed?' fail-words':''}" id="daily-words-${i}">${hasGrade?arabicNumberWords(sum):''}</td></tr>`;
   });
-  while(rows.length<pageSize){let n=page*pageSize+rows.length+1;rows.push(`<tr class="blank-student-row"><td class="seq">${convertDigits(n)}</td><td class="student">&nbsp;</td>${cols.map(()=>'<td>&nbsp;</td>').join('')}<td>&nbsp;</td><td>&nbsp;</td></tr>`)}
+  while(rows.length<pageSize){let n=page*pageSize+rows.length+1;rows.push(`<tr class="blank-student-row"><td class="seq">${convertDigits(n)}</td><td class="student clickable-student" title="اضغط لإضافة طالب" onclick="addPaperStudent()">&nbsp;</td>${cols.map(()=>'<td>&nbsp;</td>').join('')}<td>&nbsp;</td><td>&nbsp;</td></tr>`)}
   let label=page===0?'':`<div class="continuation-title">تكملة الصفحة الأولى</div>`;
   pages.push(`<div class="sheet-page" data-page="${page+1}" data-theme="${theme}">${label}<div class="sheet-head"><table class="info"><tr><td>المدرس</td><td>${esc(t.name)}</td></tr><tr><td>المدرسة</td><td>${esc($('schoolName').value||t.school||'')}</td></tr><tr><td>الصف</td><td>${esc(c.name)}</td></tr><tr><td>المادة</td><td>${esc(t.subject||'')}</td></tr><tr><td>التاريخ</td><td>${esc($('sheetDate').value||s.date||'')}</td></tr></table><div class="schoolbox">${esc($('directorate').value||'المديرية العامة للتربية في محافظة ذي قار')}<br>${esc($('department').value||'')}<br><b>${esc($('schoolName').value||t.school||'')}</b></div></div><div class="examtitle">${esc(title)}</div><table class="grade-table"><thead><tr><th class="seq">ت</th><th class="student">اسم الطالب</th>${heads}<th colspan="2">الدرجة</th></tr><tr><th colspan="2"></th>${cols.map(()=>'<th></th>').join('')}<th>رقماً</th><th>كتابة</th></tr></thead><tbody>${rows.join('')}</tbody></table><table class="stats"><tr><th>مدرس المادة</th><th>العدد الكلي</th><th>الدرجات المدخلة</th><th>الناجحون</th><th>الراسبون</th><th>نسبة النجاح</th></tr><tr><td>${esc(t.name)}</td><td>${convertDigits(total)}</td><td>${convertDigits(entered)}</td><td>${convertDigits(dailyPassed)}</td><td>${convertDigits(dailyFailed)}</td><td>${maxTotal&&entered?convertDigits(dailyPct)+'%':'—'}</td></tr></table><div class="sign">مدير المدرسة / ${esc($('managerName').value||'........................')}</div></div>`);
  }
- $('paper').innerHTML=`<div class="no-print paper-add"><button class="gold" onclick="addPaperStudent()">＋ إضافة طالب</button><button class="light" data-digit-toggle onclick="toggleDigits()" title="تبديل الأرقام بين العربية والإنجليزية">الأرقام: تبديل</button><span class="muted">${manualMode?'أدخل الدرجة يدوياً.':'الدرجة رقماً تُحسب تلقائياً من مجموع أعمدة الدرجات.'} — الكتابة تتحول تلقائياً إلى كلمات — كل صفحة ${convertDigits(pageSize)} طالباً</span></div>${pages.join('')}`;
+ $('paper').innerHTML=`<div class="no-print paper-add"><button class="gold" onclick="addPaperStudent()">＋ إضافة طالب</button><button class="green" onclick="openSendFinalModal()">📤 إرسال للسجل النهائي</button><button class="light" data-digit-toggle onclick="toggleDigits()" title="تبديل الأرقام بين العربية والإنجليزية">الأرقام: تبديل</button><span class="muted">${manualMode?'أدخل الدرجة يدوياً.':'الدرجة رقماً تُحسب تلقائياً من مجموع أعمدة الدرجات.'} — الكتابة تتحول تلقائياً إلى كلمات — كل صفحة ${convertDigits(pageSize)} طالباً</span></div>${pages.join('')}`;
  let modeSelect=$('dailyGradeMode');if(modeSelect)modeSelect.value=mode;
  syncPrintOptions();applySheetDigits($('paper'));updateDigitButtonLabels();
 }
 function setManualDailyLive(student,input){
  let s=sheet();if(!s||getDailyGradeMode(s)!=='manual')return;
+ normalizeInputDigits(input);
  let v=input.value,n=parseGradeValue(v);
  if(v.trim()===''){delete s.marks[student+'___manual'];input.setCustomValidity('')}
  else{
@@ -654,7 +897,7 @@ function arabicNumberWords(n){
 function renderFinalEditor(){
  let t=teacher(),c=room();if(!t||!c){finalStep='teachers';renderFinalRecords();return}
  let host=$('finalContent');
- host.innerHTML=`<div class="final-actions no-print"><button class="light" onclick="finalStep='classes';renderFinalRecords()">رجوع للصفوف</button><button class="gold" onclick="window.print()">طباعة / حفظ PDF</button><button class="light" data-digit-toggle onclick="toggleDigits()" title="تبديل الأرقام بين العربية والإنجليزية">الأرقام: تبديل</button><button class="light" onclick="saveNodeImage('finalPaper','السجل-النهائي.png')">حفظ الكشف كصورة</button><button class="green" onclick="exportData()">نسخة احتياطية</button></div>
+ host.innerHTML=`<div class="final-actions no-print"><button class="light" onclick="finalStep='classes';renderFinalRecords()">رجوع للصفوف</button><button class="gold" onclick="window.print()">طباعة / حفظ PDF</button><button class="light" data-digit-toggle onclick="toggleDigits()" title="تبديل الأرقام بين العربية والإنجليزية">الأرقام: تبديل</button><button class="light" onclick="saveNodeImage('finalPaper','السجل-النهائي.png')">حفظ الكشف كصورة</button><button class="green" onclick="exportData()">نسخة احتياطية</button><button class="gold" onclick="show('tools')">🛠 الأدوات</button></div>
 <div class="fieldrow print-options no-print"><div><label>عدد الطلاب في كل صفحة</label><select id="finalPageSize" onchange="setPageSize(this.value)"><option value="15">15 طالباً</option><option value="20">20 طالباً</option><option value="25">25 طالباً</option><option value="30">30 طالباً</option><option value="35">35 طالباً</option></select></div><div><label>لون الكشف (للطباعة)</label><select id="finalPrintTheme" onchange="setPrintTheme(this.value)"><option value="base">اللون الأساسي</option><option value="green">أخضر هادئ</option><option value="blue">أزرق فاتح</option><option value="gray">رمادي</option><option value="bw">أبيض وأسود</option><option value="mint">أخضر فاتح</option><option value="rose">وردي فاتح</option><option value="beige">بيج</option><option value="lavender">بنفسجي فاتح</option><option value="silver">أزرق وفضي</option><option value="red">أحمر هادئ</option></select></div></div>
 <h3>${esc(t.name)} — ${esc(c.name)}</h3><p class="muted">أدخل الدرجات من 0 إلى 100. تحسب الفصول والسعي والدرجة النهائية بالتقريب إلى أقرب عدد صحيح.</p>`;
  let finalOutcomes=c.students.map(n=>{let m=finalGet(n),x=roundedAvg([roundedAvg([finalNum(m.m1),finalNum(m.m2)]),finalNum(m.mid),roundedAvg([finalNum(m.m3),finalNum(m.m4)])]);return roundedAvg([x,finalNum(m.exam)])});
@@ -665,11 +908,11 @@ function renderFinalEditor(){
    let i=page*pageSize+local,m=finalGet(name),a=finalNum(m.m1),b=finalNum(m.m2),mid=finalNum(m.mid),d=finalNum(m.m3),e=finalNum(m.m4),exam=finalNum(m.exam);
    let term1=roundedAvg([a,b]),term2=roundedAvg([d,e]),course=roundedAvg([term1,mid,term2]),final=roundedAvg([course,exam]);
    let result=final===null?'':final>=50?'ناجح':'راسب',failed=final!==null&&final<50;
-   let input=(key,val)=>`<input class="no-print ${val!==null&&val<50?'fail-grade':''}" type="number" min="0" max="100" value="${val??''}" onchange="finalSet('${js(name)}','${key}',this.value)" aria-label="${key}">`;
+   let input=(key,val)=>`<input class="no-print ${val!==null&&val<50?'fail-grade':''}" type="text" inputmode="decimal" value="${val===null?'':esc(convertDigits(val))}" oninput="normalizeInputDigits(this)" onchange="finalSet('${js(name)}','${key}',this.value)" aria-label="${key}">`;
    let cell=(val,cl='')=>`<td class="${cl} ${val!==null&&val<50?'fail-grade':''}">${val===null?'':val}</td>`;
-   return `<tr><td class="seq">${i+1}</td><td class="student">${esc(name)}</td><td>${input('m1',a)}</td><td>${input('m2',b)}</td>${cell(term1,'derived')}<td>${input('mid',mid)}</td><td>${input('m3',d)}</td><td>${input('m4',e)}</td>${cell(term2,'derived')}${cell(course,'derived')}<td>${input('exam',exam)}</td><td class="derived ${failed?'fail-grade':''}">${final??''}</td><td class="result ${failed?'fail-grade':''}">${result}</td></tr>`;
+   return `<tr><td class="seq">${i+1}</td><td class="student clickable-student" title="اضغط لتعديل الاسم" onclick="renameStudentFromSheet(${i})">${esc(name)}</td><td>${input('m1',a)}</td><td>${input('m2',b)}</td>${cell(term1,'derived')}<td>${input('mid',mid)}</td><td>${input('m3',d)}</td><td>${input('m4',e)}</td>${cell(term2,'derived')}${cell(course,'derived')}<td>${input('exam',exam)}</td><td class="derived ${failed?'fail-grade':''}">${final??''}</td><td class="result ${failed?'fail-grade':''}">${result}</td></tr>`;
   });
-  while(rows.length<pageSize){let n=page*pageSize+rows.length+1;rows.push(`<tr class="blank-student-row"><td class="seq">${n}</td><td class="student">&nbsp;</td>${'<td>&nbsp;</td>'.repeat(11)}</tr>`)}
+  while(rows.length<pageSize){let n=page*pageSize+rows.length+1;rows.push(`<tr class="blank-student-row"><td class="seq">${n}</td><td class="student clickable-student" title="اضغط لإضافة طالب" onclick="addPaperStudent()">&nbsp;</td>${'<td>&nbsp;</td>'.repeat(11)}</tr>`)}
   let label=page===0?'':`<div class="continuation-title">تكملة الصفحة الأولى</div>`;
   pages.push(`<div class="sheet-page" data-page="${page+1}" data-theme="${theme}">${label}<div class="sheet-head"><table class="info"><tr><td>المدرس</td><td>${esc(t.name)}</td></tr><tr><td>المدرسة</td><td>${esc(t.school||'')}</td></tr><tr><td>الصف</td><td>${esc(c.name)}</td></tr><tr><td>المادة</td><td>${esc(t.subject||'')}</td></tr></table><div class="schoolbox">السجل النهائي<br><b>${esc(t.school||'')}</b></div></div><div class="examtitle">كشف درجات السجل النهائي</div><table class="final-table"><thead><tr><th class="seq">ت</th><th class="student">اسم الطالب</th><th>ش1</th><th>ش2</th><th>فصل1</th><th>نصف السنة</th><th>ش1</th><th>ش2</th><th>فصل2</th><th>السعي</th><th>درجة الامتحان</th><th>الدرجة النهائية</th><th>النتيجة</th></tr></thead><tbody>${rows.join('')}</tbody></table><div class="stats"><table class="stats"><tr><th>مدرس المادة</th><th>عدد الطلاب</th><th>الناجحون</th><th>الراسبون</th><th>نسبة النجاح</th></tr><tr><td>${esc(t.name)}</td><td>${c.students.length}</td><td>${finalPassed}</td><td>${finalFailed}</td><td>${finalEligible?Math.round(finalPassed/finalEligible*100)+'%':'—'}</td></tr></table></div><div class="sign">مدير المدرسة / ${esc(t.manager||'........................')}</div></div>`);
  }
@@ -677,7 +920,29 @@ function renderFinalEditor(){
  syncPrintOptions();applySheetDigits($('finalPaper'));updateDigitButtonLabels();
 }
 function buildPrintPages(){
- const active=$('finalRecords')?.classList.contains('hidden')?$('paper'):$('finalPaper');
+ if(Array.isArray(batchPrintCerts)&&batchPrintCerts.length){
+  $('printRoot')?.remove();
+  const root=document.createElement('div');root.id='printRoot';
+  batchPrintCerts.forEach(rec=>{
+   const wrap=document.createElement('div');wrap.className='print-sheet cert-print-sheet';
+   wrap.innerHTML=buildCertificateHtml(rec);
+   root.appendChild(wrap);
+  });
+  document.body.appendChild(root);
+  return;
+ }
+ if(isPrintingCert||(!$('results')?.classList.contains('hidden')&&activeCertStudent&&activeCertClass)){
+  const cert=$('studentCertHost')?.querySelector('.certificate');
+  if(!cert)return;
+  $('printRoot')?.remove();
+  const root=document.createElement('div');root.id='printRoot';
+  const wrap=document.createElement('div');wrap.className='print-sheet cert-print-sheet';
+  wrap.appendChild(cert.cloneNode(true));
+  root.appendChild(wrap);
+  document.body.appendChild(root);
+  return;
+ }
+ const active=(!$('finalRecords')?.classList.contains('hidden')||( $('editor')?.classList.contains('hidden') && lastEditorView==='finalRecords'))?$('finalPaper'):$('paper');
  if(!active||!active.querySelector('.sheet-page'))return;
  $('printRoot')?.remove();
  const root=document.createElement('div');root.id='printRoot';
@@ -700,6 +965,418 @@ function buildPrintPages(){
 }
 window.addEventListener('beforeprint',buildPrintPages);
 window.addEventListener('afterprint',()=>$('printRoot')?.remove());
+
+function syncToolsPage(){
+ const t=teacher(),c=room(),s=sheet();
+ syncPrintOptions();
+ const count=c?.students?.length||0;
+ if($('toolsStudentCountNote'))$('toolsStudentCountNote').textContent='عدد طلاب الصف الحالي: '+convertDigits(count);
+ if($('toolsContextTitle')){
+  if(lastEditorView==='finalRecords'&&t&&c)$('toolsContextTitle').textContent='السجل النهائي: '+t.name+' — '+c.name;
+  else if(t&&c&&s)$('toolsContextTitle').textContent='الكشف اليومي: '+s.name+' — '+c.name;
+  else if(t&&c)$('toolsContextTitle').textContent=t.name+' — '+c.name;
+  else $('toolsContextTitle').textContent='لم يتم اختيار كشف نشط بعد';
+ }
+ if($('toolTeacherName'))$('toolTeacherName').value=t?.name||'';
+ if($('toolSubject'))$('toolSubject').value=t?.subject||'';
+ if($('toolSchoolName'))$('toolSchoolName').value=s?.school??t?.school??$('schoolName')?.value??'';
+ if($('toolManagerName'))$('toolManagerName').value=s?.manager??t?.manager??$('managerName')?.value??'';
+ if($('toolDirectorate'))$('toolDirectorate').value=s?.directorate??$('directorate')?.value??'المديرية العامة للتربية في محافظة ذي قار';
+ if($('toolDepartment'))$('toolDepartment').value=s?.department??$('department')?.value??'';
+ if($('toolExamType'))$('toolExamType').value=s?.examType??s?.name??$('examType')?.value??'';
+ if($('toolSheetDate'))$('toolSheetDate').value=s?.date??$('sheetDate')?.value??'';
+ if($('toolDailyGradeMode'))$('toolDailyGradeMode').value=s?getDailyGradeMode(s):'manual';
+ if($('toolsDailyPanel'))$('toolsDailyPanel').classList.toggle('hidden',!s);
+ updateDigitButtonLabels();
+}
+function updateFromTools(){
+ const t=teacher(),s=sheet();
+ if(t){
+  t.name=$('toolTeacherName').value;
+  t.subject=$('toolSubject').value;
+  t.school=$('toolSchoolName').value;
+  t.manager=$('toolManagerName').value;
+ }
+ if(s){
+  s.school=$('toolSchoolName').value;
+  s.manager=$('toolManagerName').value;
+  s.directorate=$('toolDirectorate').value;
+  s.department=$('toolDepartment').value;
+  s.examType=$('toolExamType').value;
+  s.date=$('toolSheetDate').value;
+  if($('schoolName'))$('schoolName').value=s.school;
+  if($('managerName'))$('managerName').value=s.manager;
+  if($('directorate'))$('directorate').value=s.directorate;
+  if($('department'))$('department').value=s.department;
+  if($('examType'))$('examType').value=s.examType;
+  if($('sheetDate'))$('sheetDate').value=s.date;
+ }
+ save();
+}
+function returnFromTools(){
+ if(lastEditorView==='finalRecords'&&teacher()&&room()){finalStep='editor';show('finalRecords');}
+ else if(sheet()){show('editor');renderPaper();}
+ else show('home');
+}
+function toolsAddColumn(){
+ const name=$('toolColName').value.trim(),max=Number($('toolColMax').value);
+ if(!sheet())return alert('افتح كشفاً يومياً أولاً');
+ if(!name||!max||max<1)return alert('أدخل اسم العمود والدرجة العظمى');
+ $('colName').value=name;$('colMax').value=String(max);
+ $('toolColName').value='';$('toolColMax').value='';
+ addColumn();syncToolsPage();
+}
+function toolsPrint(){
+ returnFromTools();
+ setTimeout(()=>window.print(),120);
+}
+function toolsSaveImage(){
+ if(lastEditorView==='finalRecords'&&teacher()&&room()){returnFromTools();setTimeout(()=>saveNodeImage('finalPaper','السجل-النهائي.png'),100)}
+ else if(sheet()){returnFromTools();setTimeout(()=>savePaperImage(),100)}
+ else alert('افتح كشفاً أولاً من الدرجات اليومية أو السجل النهائي');
+}
+
+
+function collectAllResultStudents(){
+ const map=new Map();
+ db.teachers.forEach(t=>{
+  (t.classes||[]).forEach(c=>{
+   const cName=(c.name||'').trim();
+   (c.students||[]).forEach(st=>{
+    const sName=(st||'').trim();
+    if(!sName)return;
+    const key=cName+'||'+sName;
+    if(!map.has(key))map.set(key,{student:sName,className:cName,subjects:[],school:t.school||'',manager:t.manager||''});
+    const rec=map.get(key);
+    if(!rec.school&&t.school)rec.school=t.school;
+    if(!rec.manager&&t.manager)rec.manager=t.manager;
+    const m=(c.finalMarks&&(c.finalMarks[st]||c.finalMarks[sName]))||{};
+    const a=finalNum(m.m1),b=finalNum(m.m2),mid=finalNum(m.mid),d=finalNum(m.m3),e=finalNum(m.m4),exam=finalNum(m.exam);
+    const term1=roundedAvg([a,b]),term2=roundedAvg([d,e]),course=roundedAvg([term1,mid,term2]),fin=roundedAvg([course,exam]);
+    rec.subjects.push({subject:t.subject||t.name,teacher:t.name,a,b,term1,mid,d,e,term2,course,exam,final:fin});
+   });
+  });
+ });
+ return Array.from(map.values()).sort((x,y)=>x.className.localeCompare(y.className,'ar')||x.student.localeCompare(y.student,'ar'));
+}
+function getMaxIkmal(){ensureSettings();const n=Math.round(Number(db.settings.maxIkmal));return n>=1?n:2}
+function updateIkmalBtn(){const b=$('ikmalBtn');if(b)b.textContent='⚙ عدد مواد الإكمال: '+convertDigits(getMaxIkmal())}
+function promptMaxIkmal(){
+ const cur=getMaxIkmal();
+ const raw=prompt('أدخل عدد مواد الإكمال (إذا رسب الطالب في أكثر من هذا العدد يكون «راسب»، وإذا ساوى أو قل عنه يكون «مكمّل»):',String(cur));
+ if(raw===null)return;
+ const n=Math.round(Number(parseGradeValue(raw)));
+ if(!Number.isFinite(n)||n<1||n>20)return alert('أدخل رقماً صحيحاً بين 1 و 20');
+ ensureSettings();db.settings.maxIkmal=n;save();updateIkmalBtn();
+ if(activeCertStudent&&activeCertClass)renderStudentCertificate(activeCertStudent,activeCertClass);
+ else renderResultsList();
+}
+function openPrintResultsModal(){
+ const all=collectAllResultStudents();
+ if(!all.length)return alert('لا توجد نتائج طلاب للطباعة بعد');
+ const classes=Array.from(new Set(all.map(r=>r.className)));
+ if($('printClassSelect'))$('printClassSelect').innerHTML=classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+ if($('printStudentSelect'))$('printStudentSelect').innerHTML=all.map(r=>`<option value="${esc(r.className+'||'+r.student)}">${esc(r.student)} — ${esc(r.className)}</option>`).join('');
+ if($('printScopeSelect'))$('printScopeSelect').value='all';
+ updatePrintScopeUI();
+ $('printResultsModal')?.classList.remove('hidden');
+}
+function closePrintResultsModal(){$('printResultsModal')?.classList.add('hidden')}
+function updatePrintScopeUI(){
+ const scope=$('printScopeSelect')?.value||'all';
+ $('printClassWrap')?.classList.toggle('hidden',scope!=='class');
+ $('printStudentWrap')?.classList.toggle('hidden',scope!=='student');
+}
+function executeBatchPrintResults(){
+ const all=collectAllResultStudents();
+ const scope=$('printScopeSelect')?.value||'all';
+ let selected=all;
+ if(scope==='class'){
+  const cls=$('printClassSelect')?.value;
+  selected=all.filter(r=>r.className===cls);
+ }else if(scope==='student'){
+  const key=$('printStudentSelect')?.value;
+  selected=all.filter(r=>(r.className+'||'+r.student)===key);
+ }
+ if(!selected.length)return alert('لا توجد نتائج مطابقة للاختيار');
+ closePrintResultsModal();
+ batchPrintCerts=selected;
+ setTimeout(()=>{window.print();setTimeout(()=>{batchPrintCerts=null},500)},100);
+}
+function renderResultsList(){
+ activeCertStudent=null;activeCertClass=null;
+ updateIkmalBtn();
+ $('resultsListView')?.classList.remove('hidden');
+ $('resultsCertView')?.classList.add('hidden');
+ const host=$('resultsListHost');if(!host)return;
+ const q=($('resultsSearch')?.value||'').trim().toLowerCase();
+ const list=collectAllResultStudents().filter(r=>!q||r.student.toLowerCase().includes(q)||r.className.toLowerCase().includes(q));
+ if(!list.length){host.innerHTML='<p class="muted">لا توجد نتائج مطابقة. أضف مدرسين وصفوفاً وطلاباً أولاً.</p>';return}
+ host.innerHTML=list.map(r=>`<div class="results-list-item" onclick="openStudentCertificate('${js(r.student)}','${js(r.className)}')"><div><strong>${esc(r.student)}</strong><small>${esc(r.className)} · ${convertDigits(r.subjects.length)} مادة · ${(()=>{const d=getDecisionState(r.student,r.className);const ds=computeDecisionDistribution(r.subjects,d.points,d.enabled);const wg=ds.rows.filter(x=>x.adjustedFinal!==null);if(!wg.length)return 'قيد الإدخال';const fc=wg.filter(x=>x.adjustedFinal<50).length;const rc=ds.rows.filter(x=>x.rescued).length;return fc===0?(rc>0?'ناجح بالقرار':'ناجح'):fc<=getMaxIkmal()?'مكمّل':'راسب'})()}</small></div><span style="font-size:18px;color:var(--accent)">‹</span></div>`).join('');
+}
+function certKey(student,className){return className+'||'+student}
+function getDecisionState(student,className){
+ ensureSettings();
+ const k=certKey(student,className);
+ if(!db.decisions[k])db.decisions[k]={enabled:false,points:0};
+ return db.decisions[k];
+}
+function openStudentCertificate(student,className){
+ activeCertStudent=student;activeCertClass=className;
+ $('resultsListView')?.classList.add('hidden');
+ $('resultsCertView')?.classList.remove('hidden');
+ $('decisionPanel')?.classList.add('hidden');
+ renderStudentCertificate(student,className);
+}
+function closeStudentCertificate(){
+ $('decisionPanel')?.classList.add('hidden');
+ renderResultsList();
+}
+function toggleDecisionEnabled(checked){
+ if(!activeCertStudent||!activeCertClass)return;
+ const d=getDecisionState(activeCertStudent,activeCertClass);
+ d.enabled=Boolean(checked);
+ if(!checked){$('decisionPanel')?.classList.add('hidden');}
+ save();renderStudentCertificate(activeCertStudent,activeCertClass);
+}
+function toggleDecisionPanel(){
+ if(!$('decisionEnableChk')?.checked)return;
+ $('decisionPanel')?.classList.toggle('hidden');
+}
+function applyDecisionPoints(pts){
+ if(!activeCertStudent||!activeCertClass)return;
+ const d=getDecisionState(activeCertStudent,activeCertClass);
+ if(!d.enabled)return;
+ d.points=Math.max(0,Math.round(Number(pts)||0));
+ save();$('decisionPanel')?.classList.add('hidden');
+ renderStudentCertificate(activeCertStudent,activeCertClass);
+}
+function applyCustomDecision(){
+ const raw=parseGradeValue($('decisionCustomInput')?.value||'');
+ if(!Number.isFinite(raw)||raw<1||raw>100)return alert('أدخل عدد درجات صحيحاً بين 1 و 100');
+ applyDecisionPoints(raw);
+}
+function computeDecisionDistribution(subjects,totalPoints,enabled){
+ const rows=subjects.map((sub,idx)=>({...sub,idx,graceAdded:0,adjustedFinal:sub.final,rescued:false}));
+ let used=0,remaining=enabled?Math.max(0,totalPoints):0;
+ if(enabled&&remaining>0){
+  const failing=rows.filter(r=>r.final!==null&&r.final<50).sort((x,y)=>(50-x.final)-(50-y.final));
+  for(const r of failing){
+   const need=50-r.final;
+   if(need<=remaining){
+    r.graceAdded=need;r.adjustedFinal=50;r.rescued=true;
+    remaining-=need;used+=need;
+   }
+  }
+ }
+ return {rows,used,remaining,total:enabled?totalPoints:0};
+}
+function buildCertificateHtml(rec){
+ const dec=getDecisionState(rec.student,rec.className);
+ const dist=computeDecisionDistribution(rec.subjects,dec.points,dec.enabled);
+ const fmt=v=>v===null?'':convertDigits(v);
+ const withGrades=dist.rows.filter(r=>r.adjustedFinal!==null);
+ const totalSum=withGrades.reduce((a,r)=>a+r.adjustedFinal,0);
+ const avg=withGrades.length?Math.round((totalSum/withGrades.length)*10)/10:null;
+ const failCount=withGrades.filter(r=>r.adjustedFinal<50).length;
+ const rescuedCount=dist.rows.filter(r=>r.rescued).length;
+ const maxIkmal=getMaxIkmal();
+ const overall=!withGrades.length?'قيد الإدخال':failCount===0?(rescuedCount>0?'ناجح بالقرار':'ناجح'):failCount<=maxIkmal?'مكمّل':'راسب';
+ const showTotals=withGrades.length>0&&failCount===0;
+ const bodyRows=dist.rows.map(r=>{
+  const isFail=r.adjustedFinal!==null&&r.adjustedFinal<50;
+  const fClass=r.rescued?'grace-pass':(isFail?'fail-only':'');
+  const resText=r.adjustedFinal===null?'':r.rescued?'ناجح (قرار)':(r.adjustedFinal>=50?'ناجح':'راسب');
+  const graceTag=r.graceAdded?`<span class="cert-grace-tag">+${convertDigits(r.graceAdded)}</span>`:'';
+  const cell=v=>`<td class="${v!==null&&v<50?'fail-only':''}">${fmt(v)}</td>`;
+  return `<tr><td class="subj">${esc(r.subject)}</td>${cell(r.a)}${cell(r.b)}<td class="derived ${r.term1!==null&&r.term1<50?'fail-only':''}">${fmt(r.term1)}</td>${cell(r.mid)}${cell(r.d)}${cell(r.e)}<td class="derived ${r.term2!==null&&r.term2<50?'fail-only':''}">${fmt(r.term2)}</td><td class="derived ${r.course!==null&&r.course<50?'fail-only':''}">${fmt(r.course)}</td>${cell(r.exam)}<td class="derived ${fClass}">${graceTag}${fmt(r.adjustedFinal)}</td><td class="${fClass}">${resText}</td></tr>`;
+ }).join('');
+ const today=new Date().toISOString().slice(0,10);
+ const dir=$('directorate')?.value||'المديرية العامة للتربية في محافظة ذي قار';
+ const school=rec.school||$('schoolName')?.value||'المدرسة';
+ const manager=rec.manager||$('managerName')?.value||'........................';
+ return `<div class="certificate">
+  <div class="cert-head">
+   <div class="cert-dir">${esc(dir)}</div>
+   <div class="cert-school">${esc(school)}</div>
+   <div class="cert-title">شهادة درجات الطالب النهائية</div>
+  </div>
+  <div class="cert-info">
+   <div><b>اسم الطالب:</b> ${esc(rec.student)}</div>
+   <div><b>الصف والشعبة:</b> ${esc(rec.className)}</div>
+   <div><b>عدد المواد:</b> ${convertDigits(rec.subjects.length)}</div>
+   <div><b>تاريخ الإصدار:</b> ${convertDigits(today)}</div>
+  </div>
+  <table class="cert-table">
+   <thead><tr><th class="subj">المادة</th><th>ش1</th><th>ش2</th><th>فصل1</th><th>نصف السنة</th><th>ش1</th><th>ش2</th><th>فصل2</th><th>السعي</th><th>الامتحان</th><th>النهائية</th><th>النتيجة</th></tr></thead>
+   <tbody>${bodyRows}</tbody>
+  </table>
+  <div class="cert-summary">
+   <div><strong>${showTotals?convertDigits(totalSum):'—'}</strong><small>المجموع</small></div>
+   <div><strong>${showTotals&&avg!==null?convertDigits(avg)+'%':'—'}</strong><small>المعدل</small></div>
+   <div><strong>${convertDigits(rescuedCount)}</strong><small>مواد ناجحة بالقرار</small></div>
+   <div><strong style="color:${failCount===0?'#047857':'#c40000'}">${overall}</strong><small>النتيجة العامة</small></div>
+  </div>
+  <div class="cert-foot">
+   <div>توقيع المدرس / الإدارة</div>
+   <div class="cert-seal">ختم<br>المدرسة<br>الرسمي</div>
+   <div>مدير المدرسة / ${esc(manager)}</div>
+  </div>
+ </div>`;
+}
+function renderStudentCertificate(student,className){
+ const host=$('studentCertHost');if(!host)return;
+ const rec=collectAllResultStudents().find(r=>r.student===student&&r.className===className);
+ if(!rec){host.innerHTML='<p class="muted">لم يتم العثور على بيانات الطالب.</p>';return}
+ const dec=getDecisionState(student,className);
+ const dist=computeDecisionDistribution(rec.subjects,dec.points,dec.enabled);
+ const chk=$('decisionEnableChk'),btn=$('decisionBtn'),badge=$('decisionStatusBadge');
+ if(chk)chk.checked=Boolean(dec.enabled);
+ if(btn)btn.disabled=!dec.enabled;
+ if(badge){
+  if(dec.enabled&&dec.points>0){
+   badge.classList.remove('hidden');
+   badge.textContent='القرار: '+convertDigits(dec.points)+' (المستخدم '+convertDigits(dist.used)+' · المتبقي '+convertDigits(dist.remaining)+')';
+  }else badge.classList.add('hidden');
+ }
+ host.innerHTML=buildCertificateHtml(rec);
+}
+function printStudentCertificate(){
+ if(!activeCertStudent||!activeCertClass)return;
+ isPrintingCert=true;
+ setTimeout(()=>{window.print();setTimeout(()=>{isPrintingCert=false},400)},80);
+}
+function renderHomeTeachers(){
+ const host=$('homeTeacherList');if(!host)return;
+ if(!db.teachers.length){
+  host.innerHTML='<div class="item"><strong>لا يوجد مدرسون بعد</strong><small>ابدأ بإضافة مدرس ليظهر صفه ونظامه اليومي وسجله النهائي هنا.</small><div class="actions"><button onclick="show(\'teachers\')">＋ إضافة مدرس</button></div></div>';
+  return;
+ }
+ host.innerHTML=db.teachers.map(t=>{
+  const clsHtml=(t.classes||[]).map(c=>`<div class="home-class-row"><strong>${esc(c.name)} <small>(${convertDigits(c.students.length)})</small></strong><div class="home-class-btns"><button class="gold" onclick="openRoom('${c.id}','${t.id}')">اليومي</button><button class="green" onclick="openDirectFinal('${t.id}','${c.id}')">النهائي</button></div></div>`).join('')||'<p class="muted" style="margin:4px 0">لا توجد صفوف بعد.</p>';
+  return `<div class="item home-teacher-card">${t.photo?`<img class="teacher-photo" src="${t.photo}" alt="">`:``}<strong>${esc(t.name)}</strong><small>${esc(t.subject||'')}${t.school?' — '+esc(t.school):''}</small>${clsHtml}<div class="actions"><button class="light" onclick="openTeacher('${t.id}')">إدارة الصفوف</button></div></div>`;
+ }).join('');
+}
+function openDirectFinal(tid,cid){teacherId=tid;classId=cid;finalStep='editor';lastEditorView='finalRecords';show('finalRecords');}
+function renameStudentFromSheet(i){
+ let c=room();if(!c)return;
+ let old=c.students[i];if(old===undefined)return;
+ let name=prompt('تعديل اسم الطالب',old);
+ if(name===null)return;name=name.trim();
+ if(!name)return alert('الاسم لا يمكن أن يكون فارغاً');
+ if(c.students.includes(name)&&name!==old)return alert('يوجد طالب بهذا الاسم');
+ if(name===old)return;
+ c.students[i]=name;
+ if(c.finalMarks&&c.finalMarks[old]){c.finalMarks[name]=c.finalMarks[old];delete c.finalMarks[old]}
+ const prefix=old+'_';
+ for(let sh of c.sheets){
+  for(let k of Object.keys(sh.marks)){
+   if(k.startsWith(prefix)){sh.marks[name+'_'+k.slice(prefix.length)]=sh.marks[k];delete sh.marks[k]}
+  }
+ }
+ save();
+ if(!$('finalRecords').classList.contains('hidden')&&finalStep==='editor')renderFinalEditor();
+ else renderPaper();
+}
+function openSendFinalModal(){
+ if(!sheet()||!room())return alert('افتح كشفاً يومياً أولاً');
+ $('sendFinalModal')?.classList.remove('hidden');
+}
+function closeSendFinalModal(){$('sendFinalModal')?.classList.add('hidden')}
+function confirmSendToFinal(){
+ const s=sheet(),c=room(),colKey=$('sendTargetCol')?.value;
+ if(!s||!c||!colKey)return;
+ const cols=s.columns||[],manualMode=getDailyGradeMode(s)==='manual';
+ if(!c.finalMarks)c.finalMarks={};
+ let sent=0,skipped=0;
+ const colLabels={m1:'الفصل الأول — ش1',m2:'الفصل الأول — ش2',mid:'نصف السنة',m3:'الفصل الثاني — ش1',m4:'الفصل الثاني — ش2',exam:'درجة الامتحان النهائي'};
+ c.students.forEach(name=>{
+  const trimmed=name.trim();
+  const hasGrade=manualMode?(s.marks[name+'___manual']!==undefined&&s.marks[name+'___manual']!==''):cols.some((col,j)=>{let v=s.marks[name+'_'+col.id]??s.marks[name+'_'+j];return v!==undefined&&v!==''});
+  if(!hasGrade){skipped++;return}
+  let sum=manualMode?Number(s.marks[name+'___manual']||0):cols.reduce((a,col,j)=>{let v=s.marks[name+'_'+col.id]??s.marks[name+'_'+j];return a+(v===undefined||v===''?0:Number(v))},0);
+  sum=Math.max(0,Math.min(100,Math.round(sum)));
+  const existingKey=Object.keys(c.finalMarks).find(k=>k.trim()===trimmed)||name;
+  if(!c.finalMarks[existingKey])c.finalMarks[existingKey]={};
+  c.finalMarks[existingKey][colKey]=sum;
+  sent++;
+ });
+ save();closeSendFinalModal();
+ alert('تم إرسال درجات '+convertDigits(sent)+' طالب إلى عمود «'+(colLabels[colKey]||colKey)+'» في السجل النهائي.'+(skipped?'\n(تم تجاوز '+convertDigits(skipped)+' طالب بدون درجة)':'' ));
+}
+function addSchoolClass(){
+ ensureSettings();
+ const name=$('newSchoolClassName').value.trim();
+ if(!name)return alert('اكتب اسم الصف');
+ db.schoolClasses.push({id:uid(),name,students:[]});
+ $('newSchoolClassName').value='';save();renderSchoolRoster();
+}
+function deleteSchoolClass(id){
+ if(!confirm('حذف هذا الصف من السجل الكلي للمدرسة؟'))return;
+ db.schoolClasses=db.schoolClasses.filter(c=>c.id!==id);save();renderSchoolRoster();
+}
+function addSchoolStudents(id){
+ const cls=db.schoolClasses.find(c=>c.id===id);if(!cls)return;
+ const ta=$('scAdd_'+id);if(!ta)return;
+ const names=ta.value.split(/\n/).map(x=>x.trim()).filter(Boolean);
+ if(!names.length)return alert('اكتب اسماً واحداً على الأقل');
+ names.forEach(n=>{if(!cls.students.includes(n))cls.students.push(n)});
+ ta.value='';save();renderSchoolRoster();
+}
+function editSchoolStudent(cid,idx){
+ const cls=db.schoolClasses.find(c=>c.id===cid);if(!cls)return;
+ const old=cls.students[idx],name=prompt('تعديل اسم الطالب',old);
+ if(name===null)return;const t=name.trim();if(!t)return;
+ cls.students[idx]=t;save();renderSchoolRoster();
+}
+function deleteSchoolStudent(cid,idx){
+ const cls=db.schoolClasses.find(c=>c.id===cid);if(!cls)return;
+ if(!confirm('حذف الطالب '+cls.students[idx]+'؟'))return;
+ cls.students.splice(idx,1);save();renderSchoolRoster();
+}
+function copySchoolClassNames(cid){
+ const cls=db.schoolClasses.find(c=>c.id===cid);if(!cls||!cls.students.length)return alert('لا توجد أسماء لنسخها');
+ const txt=cls.students.join('\n');
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(txt).then(()=>alert('تم نسخ '+convertDigits(cls.students.length)+' اسماً للحافظة')).catch(()=>prompt('انسخ الأسماء:',txt))}
+ else prompt('انسخ الأسماء:',txt);
+}
+function sendSchoolClassToTeacher(cid){
+ const cls=db.schoolClasses.find(c=>c.id===cid);if(!cls||!cls.students.length)return alert('لا توجد أسماء لإرسالها');
+ const sel=$('scTarget_'+cid);if(!sel||!sel.value)return alert('اختر المدرس والصف المستهدف أولاً');
+ const [tid,targetCid]=sel.value.split('::');
+ const t=db.teachers.find(x=>x.id===tid),target=t?.classes.find(x=>x.id===targetCid);
+ if(!target)return alert('الصف المستهدف غير موجود');
+ let added=0;
+ cls.students.forEach(n=>{if(!target.students.includes(n)){target.students.push(n);added++}});
+ save();
+ alert('تم نسخ '+convertDigits(added)+' طالباً إلى صف «'+target.name+'» لدى المدرس «'+t.name+'».');
+}
+function renderSchoolRoster(){
+ ensureSettings();
+ const host=$('schoolRosterList');if(!host)return;
+ const targetOptions=[];
+ db.teachers.forEach(t=>(t.classes||[]).forEach(c=>targetOptions.push({val:t.id+'::'+c.id,label:t.name+' — '+c.name})));
+ const optHtml=targetOptions.length?'<option value="">اختر مدرساً وصفاً لإرسال الأسماء...</option>'+targetOptions.map(o=>`<option value="${o.val}">${esc(o.label)}</option>`).join(''):'<option value="">أضف مدرساً وصفاً أولاً</option>';
+ if(!db.schoolClasses.length){host.innerHTML='<div class="panel"><p class="muted">لا توجد صفوف في السجل الكلي للمدرسة بعد.</p></div>';return}
+ host.innerHTML=db.schoolClasses.map(cls=>`
+  <div class="roster-class-card">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+    <strong>${esc(cls.name)} (${convertDigits(cls.students.length)} طالب)</strong>
+    <div class="actions" style="margin:0">
+     <button class="light" onclick="copySchoolClassNames('${cls.id}')">📋 نسخ الأسماء</button>
+     <button class="danger" onclick="deleteSchoolClass('${cls.id}')">حذف الصف</button>
+    </div>
+   </div>
+   <div class="fieldrow" style="margin-top:8px">
+    <select id="scTarget_${cls.id}">${optHtml}</select>
+    <button class="green" onclick="sendSchoolClassToTeacher('${cls.id}')">إرسال لصف المدرس</button>
+   </div>
+   <label>إضافة طلاب (اسم في كل سطر)</label>
+   <textarea id="scAdd_${cls.id}" rows="2" placeholder="أحمد محمد&#10;علي حسن"></textarea>
+   <div class="actions"><button onclick="addSchoolStudents('${cls.id}')">إضافة الأسماء</button></div>
+   <div style="margin-top:10px">${cls.students.map((st,i)=>`<div class="student-row"><span>${convertDigits(i+1)}. ${esc(st)}</span><button class="light" onclick="editSchoolStudent('${cls.id}',${i})">تعديل</button><button class="danger" onclick="deleteSchoolStudent('${cls.id}',${i})">حذف</button></div>`).join('')||'<p class="muted">لا توجد أسماء بعد.</p>'}</div>
+  </div>`).join('');
+}
 function addPaperStudent(){
  let c=room();if(!c)return;
  let name=prompt('اكتب اسم الطالب الجديد');if(name===null)return;
@@ -835,6 +1512,7 @@ function importData(e){
  }
 }));
 applyAppTheme(false);
+renderHomeTeachers();
 updateCounts();
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 </script></body></html>
